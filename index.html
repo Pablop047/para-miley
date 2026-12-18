@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#d64373" />
+    <title>Para Miley ♥</title>
+    <style>
+      :root { --wine:#7d193c; --rose:#d64373; --blush:#ffe8ee; --ink:#4a1830; }
+      * { box-sizing: border-box; }
+      body { margin:0; min-height:100svh; overflow:hidden; display:grid; place-items:center; color:var(--ink); font-family:Georgia, "Times New Roman", serif; background:radial-gradient(circle at 50% 20%, #fff8fa 0 8%, transparent 35%), linear-gradient(135deg,#ffc7d8 0%,#f394b1 48%,#d94775 100%); }
+      .heart { position:fixed; color:#fff5f8; opacity:.66; user-select:none; pointer-events:none; animation: drift 8s linear infinite; text-shadow:0 4px 12px #a9185266; }
+      .heart:nth-child(1){left:6%; top:8%; font-size:2.6rem; animation-delay:-2s}.heart:nth-child(2){left:86%;top:15%;font-size:1.8rem;animation-delay:-5s}.heart:nth-child(3){left:15%;top:76%;font-size:1.7rem;animation-delay:-1s}.heart:nth-child(4){left:82%;top:78%;font-size:3rem;animation-delay:-6s}.heart:nth-child(5){left:47%;top:4%;font-size:1.4rem;animation-delay:-4s}
+      @keyframes drift { 50%{ transform:translateY(-17px) rotate(10deg) scale(1.08) } }
+      main { width:min(92vw,680px); padding:clamp(1.6rem,5vw,3.5rem); text-align:center; background:rgba(255,255,255,.88); border:1px solid #fff; border-radius:30px; box-shadow:0 22px 55px #68112e61; backdrop-filter:blur(8px); position:relative; }
+      .eyebrow { margin:0 0 .75rem; letter-spacing:.14em; text-transform:uppercase; font:600 .76rem/1.2 Arial,sans-serif; color:var(--rose); }
+      h1 { margin:0; font-size:clamp(1.85rem,5vw,3.05rem); line-height:1.16; color:var(--wine); }
+      .note { font-family:Arial,sans-serif; font-size:1rem; line-height:1.55; margin:1.2rem auto 1.8rem; max-width:46ch; color:#733149; }
+      .choices { height:78px; position:relative; display:flex; justify-content:center; align-items:center; gap:1rem; }
+      button { appearance:none; border:0; border-radius:999px; cursor:pointer; padding:.85rem 2rem; font:700 1rem Arial,sans-serif; transition:transform .2s, box-shadow .2s; }
+      button:focus-visible { outline:4px solid #f9b2c7; outline-offset:3px; }
+      #yes { color:white; background:linear-gradient(135deg,#d72f67,#8e1743); box-shadow:0 8px 18px #af245866; }
+      #yes:hover { transform:translateY(-3px) scale(1.04); box-shadow:0 12px 22px #af245877; }
+      #no { color:#8c294b; background:#ffd9e4; position:relative; }
+      .tiny { margin:1.25rem 0 0; font:italic .88rem Arial,sans-serif; color:#a65b75; }
+      #success { display:none; animation:appear .55s ease-out; }
+      #success.show { display:block; }
+      #question.hide { display:none; }
+      @keyframes appear { from{opacity:0;transform:scale(.93)} to{opacity:1;transform:scale(1)} }
+      .photo-wrap { width:min(100%,370px); margin:1.3rem auto 1.35rem; padding:8px; background:white; transform:rotate(-1.5deg); box-shadow:0 12px 27px #77213e45; }
+      .photo-wrap img { display:block; width:100%; max-height:42svh; object-fit:cover; object-position:center 37%; }
+      #success h2 { font-size:clamp(2rem,5vw,2.9rem); margin:0; color:var(--wine); }
+      #success p { font-size:1.08rem; line-height:1.6; margin:.95rem auto 0; max-width:40ch; }
+      .signature { color:var(--rose); font-style:italic; font-size:1.25rem; }
+      @media (max-width:480px){ main{padding:1.7rem 1.25rem;border-radius:24px}.choices{gap:.65rem}button{padding:.8rem 1.45rem}.note{font-size:.94rem} }
+    </style>
+  </head>
+  <body>
+    <span class="heart">♥</span><span class="heart">♥</span><span class="heart">♥</span><span class="heart">♥</span><span class="heart">♥</span>
+    <main>
+      <section id="question">
+        <p class="eyebrow">Para mi preciosa Miley ♥</p>
+        <h1>¿Te quedarías al repaso mañana?</h1>
+        <p class="note">Suponiendo que puede ser la última vez que estemos juntitos en este año…</p>
+        <div class="choices" id="choice-area">
+          <button id="yes" type="button">Sí, mi amor ♥</button>
+          <button id="no" type="button" aria-label="No">No</button>
+        </div>
+        <p class="tiny">Pista: hay una respuesta que me haría muy feliz ✨</p>
+      </section>
+      <section id="success" aria-live="polite">
+        <p class="eyebrow">¡La mejor respuesta!</p>
+        <h2>Gracias, mi amor ♥</h2>
+        <div class="photo-wrap"><img src="nuestra-foto.jpeg" alt="Una foto especial de Miley y su pareja" /></div>
+        <p>Yo te amo muchísimo y gracias por aceptar. Te amo con todo mi corazón; eres la mujer de mis ojos.</p>
+        <p class="signature">Con todo mi amor, para ti.</p>
+      </section>
+    </main>
+    <script>
+      const no = document.querySelector('#no');
+      const area = document.querySelector('#choice-area');
+      const yes = document.querySelector('#yes');
+      function escapeNo() {
+        const box = area.getBoundingClientRect();
+        const maxX = Math.max(0, box.width - no.offsetWidth - 8);
+        const maxY = 42;
+        const x = Math.round(Math.random() * maxX - maxX / 2);
+        const y = Math.round((Math.random() * 2 - 1) * maxY);
+        no.style.transform = `translate(${x}px, ${y}px)`;
+      }
+      no.addEventListener('pointerenter', escapeNo);
+      no.addEventListener('pointerdown', event => { event.preventDefault(); escapeNo(); });
+      no.addEventListener('focus', escapeNo);
+      yes.addEventListener('click', () => {
+        document.querySelector('#question').classList.add('hide');
+        document.querySelector('#success').classList.add('show');
+        document.title = 'Gracias, Miley ♥';
+      });
+    </script>
+  </body>
+</html>
